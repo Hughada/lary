@@ -54,21 +54,21 @@ public class SeedService {
                 .categoryId("cat_traditionnel")
                 .name("Traditionnel")
                 .description("Tenues traditionnelles algériennes: karakou, caftan, robes kabyles")
-                .image("https://via.placeholder.com/400x300?text=Traditionnel")
+                .image("https://images.unsplash.com/photo-1594575677742-ce51c7a1d3d5?w=400&q=80")
                 .displayOrder(1)
                 .build(),
             Category.builder()
                 .categoryId("cat_moderne")
                 .name("Moderne")
                 .description("Créations modernes et contemporaines")
-                .image("https://via.placeholder.com/400x300?text=Moderne")
+                .image("https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400&q=80")
                 .displayOrder(2)
                 .build(),
             Category.builder()
                 .categoryId("cat_sur_mesure")
                 .name("Sur Mesure")
                 .description("Créations personnalisées selon vos mesures et envies")
-                .image("https://via.placeholder.com/400x300?text=Sur+Mesure")
+                .image("https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&q=80")
                 .displayOrder(3)
                 .build()
         );
@@ -99,9 +99,8 @@ public class SeedService {
                 .categoryId("cat_traditionnel")
                 .price(85000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Karakou+Algerois+1",
-                    "https://via.placeholder.com/800x1000?text=Karakou+Algerois+2",
-                    "https://via.placeholder.com/800x1000?text=Karakou+Algerois+3"
+                    "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=800&q=80",
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Bordeaux", "Doré", "Noir"))
                 .sizesAvailable(Arrays.asList("S", "M", "L", "XL"))
@@ -116,8 +115,8 @@ public class SeedService {
                 .categoryId("cat_traditionnel")
                 .price(120000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Caftan+1",
-                    "https://via.placeholder.com/800x1000?text=Caftan+2"
+                    "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
+                    "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Vert Émeraude", "Doré", "Bleu Marine"))
                 .sizesAvailable(Arrays.asList("S", "M", "L", "XL", "XXL"))
@@ -132,8 +131,8 @@ public class SeedService {
                 .categoryId("cat_traditionnel")
                 .price(45000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Robe+Kabyle+1",
-                    "https://via.placeholder.com/800x1000?text=Robe+Kabyle+2"
+                    "https://images.unsplash.com/photo-1518622358385-8ea7d0794bf6?w=800&q=80",
+                    "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Jaune", "Rouge", "Bleu"))
                 .sizesAvailable(Arrays.asList("S", "M", "L", "XL"))
