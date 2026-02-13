@@ -148,8 +148,8 @@ public class SeedService {
                 .categoryId("cat_moderne")
                 .price(65000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Robe+Soiree+1",
-                    "https://via.placeholder.com/800x1000?text=Robe+Soiree+2"
+                    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Noir", "Bordeaux", "Bleu Marine"))
                 .sizesAvailable(Arrays.asList("XS", "S", "M", "L", "XL"))
@@ -164,8 +164,8 @@ public class SeedService {
                 .categoryId("cat_moderne")
                 .price(55000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Tailleur+1",
-                    "https://via.placeholder.com/800x1000?text=Tailleur+2"
+                    "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80",
+                    "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Noir", "Beige", "Gris"))
                 .sizesAvailable(Arrays.asList("S", "M", "L", "XL"))
@@ -181,7 +181,7 @@ public class SeedService {
                 .categoryId("cat_sur_mesure")
                 .price(150000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Sur+Mesure+Karakou"
+                    "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Au choix"))
                 .sizesAvailable(Arrays.asList("Sur Mesure"))
@@ -197,7 +197,7 @@ public class SeedService {
                 .categoryId("cat_sur_mesure")
                 .price(200000.0)
                 .images(Arrays.asList(
-                    "https://via.placeholder.com/800x1000?text=Robe+Mariee"
+                    "https://images.unsplash.com/photo-1519657814959-e2c6853b4e08?w=800&q=80"
                 ))
                 .colors(Arrays.asList("Blanc", "Ivoire", "Champagne"))
                 .sizesAvailable(Arrays.asList("Sur Mesure"))
