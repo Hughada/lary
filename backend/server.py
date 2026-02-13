@@ -792,6 +792,185 @@ async def mark_message_read(message_id: str, user: User = Depends(require_admin)
         raise HTTPException(status_code=404, detail="Message non trouvé")
     return {"message": "Message marqué comme lu"}
 
+# ==================== LOYALTY SYSTEM ROUTES ====================
+
+def calculate_tier(total_spent: float) -> str:
+    """Calculate loyalty tier based on total spent"""
+    if total_spent >= 500000:
+        return "platinum"
+    elif total_spent >= 200000:
+        return "gold"
+    elif total_spent >= 50000:
+        return "silver"
+    return "bronze"
+
+def get_tier_multiplier(tier: str) -> float:
+    """Get points multiplier based on tier"""
+    multipliers = {
+        "bronze": 1.0,
+        "silver": 1.5,
+        "gold": 2.0,
+        "platinum": 3.0
+    }
+    return multipliers.get(tier, 1.0)
+
+@api_router.get("/loyalty/me")
+async def get_my_loyalty(user: User = Depends(require_auth)):
+    """Get current user's loyalty points"""
+    loyalty = await db.loyalty_points.find_one({"user_id": user.user_id}, {"_id": 0})
+    if not loyalty:
+        # Create loyalty record for new user
+        loyalty = {
+            "loyalty_id": f"loy_{uuid.uuid4().hex[:12]}",
+            "user_id": user.user_id,
+            "points": 0,
+            "tier": "bronze",
+            "total_spent": 0,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.loyalty_points.insert_one(loyalty)
+    
+    # Get recent transactions
+    transactions = await db.loyalty_transactions.find(
+        {"user_id": user.user_id}, 
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(10)
+    
+    return {
+        **loyalty,
+        "recent_transactions": transactions,
+        "next_tier": get_next_tier_info(loyalty.get("tier", "bronze"), loyalty.get("total_spent", 0))
+    }
+
+def get_next_tier_info(current_tier: str, total_spent: float) -> dict:
+    """Get info about next tier"""
+    tiers = {
+        "bronze": {"next": "silver", "required": 50000},
+        "silver": {"next": "gold", "required": 200000},
+        "gold": {"next": "platinum", "required": 500000},
+        "platinum": {"next": None, "required": None}
+    }
+    tier_info = tiers.get(current_tier, tiers["bronze"])
+    if tier_info["next"]:
+        return {
+            "next_tier": tier_info["next"],
+            "amount_needed": max(0, tier_info["required"] - total_spent),
+            "progress_percent": min(100, (total_spent / tier_info["required"]) * 100)
+        }
+    return {"next_tier": None, "amount_needed": 0, "progress_percent": 100}
+
+@api_router.post("/loyalty/earn")
+async def earn_loyalty_points(order_id: str, user: User = Depends(require_auth)):
+    """Earn loyalty points from an order"""
+    order = await db.orders.find_one({"order_id": order_id, "user_id": user.user_id}, {"_id": 0})
+    if not order:
+        raise HTTPException(status_code=404, detail="Commande non trouvée")
+    
+    # Check if points already earned for this order
+    existing = await db.loyalty_transactions.find_one({"order_id": order_id, "type": "earn"})
+    if existing:
+        raise HTTPException(status_code=400, detail="Points déjà gagnés pour cette commande")
+    
+    # Get current loyalty status
+    loyalty = await db.loyalty_points.find_one({"user_id": user.user_id}, {"_id": 0})
+    current_tier = loyalty.get("tier", "bronze") if loyalty else "bronze"
+    
+    # Calculate points (1 point per 100 DZD spent, with tier multiplier)
+    base_points = int(order["total"] / 100)
+    multiplier = get_tier_multiplier(current_tier)
+    points_earned = int(base_points * multiplier)
+    
+    # Update loyalty points
+    new_total_spent = (loyalty.get("total_spent", 0) if loyalty else 0) + order["total"]
+    new_tier = calculate_tier(new_total_spent)
+    new_points = (loyalty.get("points", 0) if loyalty else 0) + points_earned
+    
+    await db.loyalty_points.update_one(
+        {"user_id": user.user_id},
+        {
+            "$set": {
+                "points": new_points,
+                "tier": new_tier,
+                "total_spent": new_total_spent,
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            },
+            "$setOnInsert": {
+                "loyalty_id": f"loy_{uuid.uuid4().hex[:12]}",
+                "user_id": user.user_id,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+        },
+        upsert=True
+    )
+    
+    # Record transaction
+    transaction = {
+        "transaction_id": f"ltx_{uuid.uuid4().hex[:12]}",
+        "user_id": user.user_id,
+        "points": points_earned,
+        "type": "earn",
+        "description": f"Points gagnés sur commande {order_id}",
+        "order_id": order_id,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.loyalty_transactions.insert_one(transaction)
+    
+    return {
+        "points_earned": points_earned,
+        "total_points": new_points,
+        "tier": new_tier,
+        "message": f"Vous avez gagné {points_earned} points!"
+    }
+
+@api_router.post("/loyalty/redeem")
+async def redeem_loyalty_points(points_to_redeem: int, user: User = Depends(require_auth)):
+    """Redeem loyalty points for discount"""
+    loyalty = await db.loyalty_points.find_one({"user_id": user.user_id}, {"_id": 0})
+    if not loyalty or loyalty.get("points", 0) < points_to_redeem:
+        raise HTTPException(status_code=400, detail="Points insuffisants")
+    
+    # 100 points = 1000 DZD discount
+    discount_amount = points_to_redeem * 10
+    
+    # Update points
+    new_points = loyalty["points"] - points_to_redeem
+    await db.loyalty_points.update_one(
+        {"user_id": user.user_id},
+        {"$set": {"points": new_points, "updated_at": datetime.now(timezone.utc).isoformat()}}
+    )
+    
+    # Record transaction
+    transaction = {
+        "transaction_id": f"ltx_{uuid.uuid4().hex[:12]}",
+        "user_id": user.user_id,
+        "points": -points_to_redeem,
+        "type": "redeem",
+        "description": f"Échange de {points_to_redeem} points contre {discount_amount} DZD",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.loyalty_transactions.insert_one(transaction)
+    
+    return {
+        "points_redeemed": points_to_redeem,
+        "discount_amount": discount_amount,
+        "remaining_points": new_points,
+        "message": f"Vous avez obtenu une réduction de {discount_amount} DZD!"
+    }
+
+@api_router.get("/loyalty/tiers")
+async def get_loyalty_tiers():
+    """Get loyalty tier information"""
+    return {
+        "tiers": [
+            {"name": "bronze", "min_spent": 0, "multiplier": 1.0, "benefits": ["1 point par 100 DZD"]},
+            {"name": "silver", "min_spent": 50000, "multiplier": 1.5, "benefits": ["1.5x points", "Livraison prioritaire"]},
+            {"name": "gold", "min_spent": 200000, "multiplier": 2.0, "benefits": ["2x points", "Accès ventes privées", "Retouches gratuites"]},
+            {"name": "platinum", "min_spent": 500000, "multiplier": 3.0, "benefits": ["3x points", "Service VIP", "Créations exclusives"]}
+        ],
+        "redemption_rate": "100 points = 1000 DZD"
+    }
+
 # ==================== UPLOAD ROUTES ====================
 
 @api_router.post("/upload")
