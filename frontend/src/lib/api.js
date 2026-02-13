@@ -107,6 +107,14 @@ export const adminApi = {
   createPromotion: (data) => fetchApi('/promotions', { method: 'POST', body: JSON.stringify(data) })
 };
 
+// Loyalty API
+export const loyaltyApi = {
+  getMyLoyalty: () => fetchApi('/loyalty/me'),
+  getTiers: () => fetchApi('/loyalty/tiers'),
+  earnPoints: (orderId) => fetchApi(`/loyalty/earn?order_id=${orderId}`, { method: 'POST' }),
+  redeemPoints: (points) => fetchApi(`/loyalty/redeem?points_to_redeem=${points}`, { method: 'POST' })
+};
+
 // Seed API
 export const seedApi = {
   seed: () => fetchApi('/seed', { method: 'POST' })
