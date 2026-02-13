@@ -56,20 +56,17 @@ export const ProductCard = ({ product, onQuickAdd }) => {
 
         {/* Quick Actions Overlay */}
         <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 z-20">
-          <div className="flex gap-3" onClick={(e) => e.preventDefault()}>
+          <div className="flex gap-3" onClick={(e) => e.stopPropagation()}>
             <Button
               size="icon"
               variant="secondary"
               className="rounded-full bg-card hover:bg-secondary hover:text-white"
               onClick={(e) => {
-                e.preventDefault();
                 e.stopPropagation();
               }}
-              asChild
+              data-testid={`view-product-${product.product_id}`}
             >
-              <Link to={`/produit/${product.product_id}`} data-testid={`view-product-${product.product_id}`}>
-                <Eye className="w-5 h-5" />
-              </Link>
+              <Eye className="w-5 h-5" />
             </Button>
             {product.status === 'disponible' && !product.is_custom && (
               <Button
