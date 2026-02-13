@@ -220,6 +220,34 @@ class KARYAPITester:
         except Exception as e:
             self.log_test("WebSocket Endpoint", False, str(e))
 
+    def test_loyalty_tiers(self):
+        """Test GET /api/loyalty/tiers"""
+        print("\n🏆 Testing Loyalty Tiers API...")
+        try:
+            response = self.session.get(f"{self.base_url}/api/loyalty/tiers")
+            success = response.status_code == 200
+            if success:
+                data = response.json()
+                tiers = data.get("tiers", [])
+                expected_tiers = ["bronze", "silver", "gold", "platinum"]
+                found_tiers = [tier["name"] for tier in tiers]
+                all_tiers_found = all(tier in found_tiers for tier in expected_tiers)
+                self.log_test("GET Loyalty Tiers", all_tiers_found, f"Found tiers: {found_tiers}")
+                
+                # Check tier structure
+                if tiers:
+                    first_tier = tiers[0]
+                    has_required_fields = all(field in first_tier for field in ["name", "min_spent", "multiplier", "benefits"])
+                    self.log_test("Loyalty Tier Structure", has_required_fields, "All required fields present")
+                
+                return data
+            else:
+                self.log_test("GET Loyalty Tiers", False, f"Status: {response.status_code}")
+                return None
+        except Exception as e:
+            self.log_test("GET Loyalty Tiers", False, str(e))
+            return None
+
     def test_mocked_payment(self):
         """Test mocked payment endpoint"""
         print("\n💳 Testing Mocked Payment API...")
