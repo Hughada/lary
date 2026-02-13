@@ -215,12 +215,12 @@ export default function RetouchePage() {
                       value={formData.request_type} 
                       onValueChange={(v) => handleSelectChange('request_type', v)}
                     >
-                      <SelectTrigger data-testid="select-request-type">
+                      <SelectTrigger data-testid="select-request-type" className="w-full">
                         <SelectValue placeholder="Sélectionner" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="z-50">
                         {requestTypes.map((type) => (
-                          <SelectItem key={type.value} value={type.value}>
+                          <SelectItem key={type.value} value={type.value} data-testid={`request-type-${type.value}`}>
                             {type.label}
                           </SelectItem>
                         ))}
@@ -233,12 +233,12 @@ export default function RetouchePage() {
                       value={formData.garment_type} 
                       onValueChange={(v) => handleSelectChange('garment_type', v)}
                     >
-                      <SelectTrigger data-testid="select-garment-type">
+                      <SelectTrigger data-testid="select-garment-type" className="w-full">
                         <SelectValue placeholder="Sélectionner" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="z-50">
                         {garmentTypes.map((type) => (
-                          <SelectItem key={type.value} value={type.value}>
+                          <SelectItem key={type.value} value={type.value} data-testid={`garment-type-${type.value}`}>
                             {type.label}
                           </SelectItem>
                         ))}
