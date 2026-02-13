@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Scissors, Sparkles, Ruler } from 'lucide-react';
-import { Button } from '../components/ui/button';
-import { productsApi, categoriesApi, seedApi } from '../lib/api';
-import { ProductCard } from '../components/common/ProductCard';
-import { useCart } from '../context/CartContext';
+import { Button } from '@/components/ui/button';
+import { productsApi, categoriesApi, seedApi } from '@/lib/api';
+import { ProductCard } from '@/components/common/ProductCard';
+import { useCart } from '@/context/CartContext';
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState([]);

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ShoppingBag, Heart, Share2, ChevronLeft, Check } from 'lucide-react';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
-import { productsApi, sizesApi } from '../lib/api';
-import { useCart } from '../context/CartContext';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { productsApi, sizesApi } from '@/lib/api';
+import { useCart } from '@/context/CartContext';
 import { toast } from 'sonner';
 
 export default function ProductDetailPage() {

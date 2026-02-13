@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { Upload, X, Send, CheckCircle } from 'lucide-react';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Textarea } from '../components/ui/textarea';
-import { Label } from '../components/ui/label';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../components/ui/select';
-import { retoucheApi, uploadApi } from '../lib/api';
+} from '@/components/ui/select';
+import { retoucheApi, uploadApi } from '@/lib/api';
 import { toast } from 'sonner';
 
 export default function RetouchePage() {

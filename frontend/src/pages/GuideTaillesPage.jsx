@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Ruler, Info } from 'lucide-react';
-import { sizesApi } from '../lib/api';
+import { sizesApi } from '@/lib/api';
 import {
   Table,
   TableBody,
@@ -8,8 +8,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+} from '@/components/ui/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function GuideTaillesPage() {
   const [sizes, setSizes] = useState([]);

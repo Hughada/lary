@@ -1,25 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Filter, X, Search } from 'lucide-react';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { productsApi, categoriesApi, sizesApi } from '../lib/api';
-import { ProductCard } from '../components/common/ProductCard';
-import { useCart } from '../context/CartContext';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { productsApi, categoriesApi, sizesApi } from '@/lib/api';
+import { ProductCard } from '@/components/common/ProductCard';
+import { useCart } from '@/context/CartContext';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../components/ui/select';
+} from '@/components/ui/select';
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '../components/ui/sheet';
+} from '@/components/ui/sheet';
 
 export default function CataloguePage() {
   const [searchParams, setSearchParams] = useSearchParams();
