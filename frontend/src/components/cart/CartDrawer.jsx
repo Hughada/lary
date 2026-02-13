@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { X, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { Button } from '../ui/button';
-import { ScrollArea } from '../ui/scroll-area';
+import { useCart } from '@/context/CartContext';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export const CartDrawer = () => {
   const { 

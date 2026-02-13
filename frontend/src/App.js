@@ -2,21 +2,21 @@ import React from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
-import { CartProvider } from "./context/CartContext";
-import { AuthProvider } from "./context/AuthContext";
-import { Layout } from "./components/layout/Layout";
+import { CartProvider } from "@/context/CartContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { Layout } from "@/components/layout/Layout";
 
 // Pages
-import HomePage from "./pages/HomePage";
-import CataloguePage from "./pages/CataloguePage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import RetouchePage from "./pages/RetouchePage";
-import GuideTaillesPage from "./pages/GuideTaillesPage";
-import ContactPage from "./pages/ContactPage";
-import CheckoutPage from "./pages/CheckoutPage";
-import OrdersPage from "./pages/OrdersPage";
-import AdminDashboard from "./pages/AdminDashboard";
-import AuthCallback from "./pages/AuthCallback";
+import HomePage from "@/pages/HomePage";
+import CataloguePage from "@/pages/CataloguePage";
+import ProductDetailPage from "@/pages/ProductDetailPage";
+import RetouchePage from "@/pages/RetouchePage";
+import GuideTaillesPage from "@/pages/GuideTaillesPage";
+import ContactPage from "@/pages/ContactPage";
+import CheckoutPage from "@/pages/CheckoutPage";
+import OrdersPage from "@/pages/OrdersPage";
+import AdminDashboard from "@/pages/AdminDashboard";
+import AuthCallback from "@/pages/AuthCallback";
 
 // Auth callback detector component
 function AppRouter() {

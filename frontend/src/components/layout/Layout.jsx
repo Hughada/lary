@@ -1,8 +1,8 @@
 import React from 'react';
-import { Header } from './Header';
-import { Footer } from './Footer';
-import { CartDrawer } from '../cart/CartDrawer';
-import { WhatsAppButton } from '../common/WhatsAppButton';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { CartDrawer } from '@/components/cart/CartDrawer';
+import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 
 export const Layout = ({ children }) => {
   return (
