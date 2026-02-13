@@ -2,7 +2,7 @@
 ## Product Requirements Document
 
 ### 📋 Original Problem Statement
-Site web professionnel pour KARY, un atelier de couture basé en Algérie. La créatrice conçoit des modèles traditionnels algériens (karakou, caftan, robes traditionnelles), des modèles modernes, des créations sur mesure, des retouches et ajustements personnalisés. Le site doit refléter l'élégance traditionnelle algérienne combinée avec un design moderne nouvelle génération.
+Site web professionnel pour KARY, un atelier de couture basé en Algérie. La créatrice conçoit des modèles traditionnels algériens (karakou, caftan, robes traditionnelles), des modèles modernes, des créations sur mesure, des retouches et ajustements personnalisés.
 
 ### 🎯 User Personas
 1. **Clientes Algériennes** - Femmes cherchant des vêtements traditionnels et modernes de haute qualité
@@ -13,7 +13,7 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 - [x] Design luxueux inspiré de la couture traditionnelle algérienne
 - [x] Couleurs: Bordeaux #4A0404, Doré #D4AF37, Beige #F5F1E8
 - [x] Catalogue avec filtrage (Traditionnel/Moderne/Sur Mesure)
-- [x] Fiches produits détaillées avec sélection de tailles
+- [x] Fiches produits détaillées avec sélection de tailles et couleurs
 - [x] Panier et système de commandes
 - [x] Service Retouche & Sur Mesure avec formulaire avancé
 - [x] Guide des tailles complet
@@ -21,9 +21,21 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 - [x] Paiements simulés (CIB/Edahabia/À la livraison) - MOCKED
 - [x] Génération automatique de factures PDF
 - [x] Authentication Google via Emergent OAuth
-- [x] Dashboard Admin complet
+- [x] Dashboard Admin complet avec gestion CRUD produits
+- [x] Upload jusqu'à 7 photos par produit
+- [x] Gestion des couleurs par produit (10 couleurs disponibles)
 - [x] Notifications WebSocket temps réel
-- [x] WhatsApp direct
+- [x] **NOUVEAU: Système de Fidélité** avec 4 niveaux (Bronze/Silver/Gold/Platinum)
+
+### 🏆 Système de Fidélité
+| Niveau | Dépense Min | Multiplicateur | Avantages |
+|--------|-------------|----------------|-----------|
+| Bronze | 0 DZD | 1x | 1 point par 100 DZD |
+| Silver | 50,000 DZD | 1.5x | + Livraison prioritaire |
+| Gold | 200,000 DZD | 2x | + Ventes privées, retouches gratuites |
+| Platinum | 500,000 DZD | 3x | + Service VIP, créations exclusives |
+
+**Conversion:** 100 points = 1,000 DZD de réduction
 
 ### 🏗️ Architecture
 - **Frontend**: React 19 + Tailwind CSS + Shadcn/UI
@@ -36,52 +48,34 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 ```
 /app/backend/
 ├── server.py          # FastAPI app avec tous les endpoints
-├── uploads/           # Images uploadées
+├── uploads/           # Images uploadées (jusqu'à 7 par produit)
 ├── invoices/          # Factures PDF générées
 └── .env              # Configuration
 
 /app/frontend/src/
-├── pages/            # HomePage, CataloguePage, ProductDetailPage, etc.
+├── pages/            # 9 pages principales
+│   ├── AdminDashboard.jsx  # Dashboard admin complet CRUD
+│   └── ...
 ├── components/       # Header, Footer, CartDrawer, ProductCard
 ├── context/          # AuthContext, CartContext
-└── lib/api.js        # Client API
+└── lib/api.js        # Client API avec loyaltyApi
 ```
 
-### 📊 API Endpoints
-- `GET/POST /api/products` - Gestion produits
-- `GET/POST /api/categories` - Catégories
-- `GET/POST /api/sizes` - Tailles
-- `GET/POST /api/orders` - Commandes
-- `POST /api/payments/process` - Paiements (MOCKED)
-- `GET/POST /api/retouche` - Demandes retouche
-- `GET/POST /api/contact` - Messages contact
-- `GET /api/admin/stats` - Statistiques admin
-- `WS /api/ws` - WebSocket notifications
+### 📊 API Endpoints (Nouveaux)
+- `GET /api/loyalty/me` - Points fidélité utilisateur
+- `GET /api/loyalty/tiers` - Informations sur les niveaux
+- `POST /api/loyalty/earn` - Gagner des points sur commande
+- `POST /api/loyalty/redeem` - Échanger des points
 
-### 🔮 P1/P2 Features (Backlog)
-**P1 - High Priority:**
-- [ ] Application mobile
-- [ ] Système de fidélité
-- [ ] Avis clients
-- [ ] Blog mode
-
-**P2 - Medium Priority:**
-- [ ] Multilingue (Arabe/Français/Anglais)
-- [ ] IA recommandation taille
-- [ ] Essayage virtuel
-- [ ] Marketplace multi-créateurs
-- [ ] Réservation de rendez-vous
-- [ ] Système d'abonnement VIP
+### 🎨 Gestion des Couleurs
+10 couleurs disponibles: Bordeaux, Doré, Noir, Blanc, Beige, Bleu Marine, Vert Émeraude, Rose, Argent, Bronze
 
 ### 📅 Implementation History
 - **2026-02-13**: MVP complet implémenté
-  - Frontend: 9 pages principales
-  - Backend: 15+ endpoints API
-  - Auth: Emergent Google OAuth
-  - Admin Dashboard avec stats temps réel
+- **2026-02-13**: Ajout système de fidélité + Dashboard admin amélioré
 
 ### 🚀 Next Tasks
-1. Intégrer les vrais paiements CIB/Edahabia quand les clés API seront disponibles
+1. Intégrer les vrais paiements CIB/Edahabia
 2. Ajouter le système d'avis clients
-3. Implémenter le multilingue
-4. Optimiser les images avec CDN
+3. Implémenter le multilingue (Arabe/Français/Anglais)
+4. Blog mode
