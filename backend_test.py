@@ -283,6 +283,9 @@ class KARYAPITester:
         self.test_contact_form()
         self.test_retouche_form()
         
+        # Test loyalty system
+        self.test_loyalty_tiers()
+        
         # Test other endpoints
         self.test_websocket_endpoint()
         self.test_mocked_payment()
