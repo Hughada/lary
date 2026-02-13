@@ -63,8 +63,8 @@ def shutdown_event():
 async def proxy(request: Request, path: str):
     """Proxy all requests to Java backend"""
     
-    # Build target URL
-    target_url = f"{JAVA_BACKEND_URL}/api/{path}"
+    # Build target URL - Java backend expects /api prefix
+    target_url = f"{JAVA_BACKEND_URL}/{path}"
     if request.query_params:
         target_url += f"?{request.query_params}"
     
