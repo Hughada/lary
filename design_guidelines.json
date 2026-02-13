@@ -1,0 +1,137 @@
+{
+  "brand_identity": {
+    "name": "KARY",
+    "essence": "Algerian Heritage x Modern Luxury",
+    "core_values": ["Elegance", "Tradition", "Modernity", "Exclusivity"],
+    "target_audience": "Algerian women, brides, luxury fashion enthusiasts"
+  },
+  "theme_strategy": {
+    "mode": "light",
+    "vibe": "Jewel & Luxury",
+    "description": "A base of warm sand and off-white, punctuated by deep bordeaux and elegant gold. The design should feel like a high-end fashion magazine—spacious, textural, and image-forward."
+  },
+  "colors": {
+    "palette": {
+      "primary": "#4A0404",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#D4AF37",
+      "secondary_foreground": "#000000",
+      "background": "#F5F1E8",
+      "foreground": "#1A1A1A",
+      "card": "#FFFCF5",
+      "card_foreground": "#1A1A1A",
+      "muted": "#E5D4C0",
+      "muted_foreground": "#6B5E52",
+      "accent": "#D4AF37",
+      "accent_foreground": "#FFFFFF",
+      "border": "#D4AF37",
+      "input": "#E5D4C0",
+      "ring": "#4A0404"
+    },
+    "usage_rules": {
+      "primary": "Use for primary CTAs, active states, and key brand elements.",
+      "secondary": "Use for borders, icons, and subtle highlights (Gold).",
+      "background": "Main page background (Sand/Beige).",
+      "card": "Product cards and sections (Off-white).",
+      "text": "Use #1A1A1A for main text, never pure black."
+    }
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Lato, sans-serif",
+      "accent": "Great Vibes, cursive"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap",
+    "rules": {
+      "headings": "Use Playfair Display for all H1-H3. Tracking tight (-0.02em).",
+      "body": "Use Lato for paragraphs and UI text. Leading relaxed.",
+      "accent": "Use Great Vibes sparingly for 'Kary' signature or 'Collection' labels."
+    }
+  },
+  "layout_system": {
+    "spacing": {
+      "base": "Generous. Use p-8, p-12, p-16 for section padding.",
+      "container": "Max-width 1400px for marketing, full width for dashboard."
+    },
+    "grids": {
+      "marketing": "Tetris Grid (Asymmetrical). Mix wide hero images with smaller detail shots.",
+      "dashboard": "High Density Grid. Compact, information-dense but legible."
+    },
+    "border_radius": {
+      "default": "rounded-sm",
+      "buttons": "rounded-none (Sharp luxury feel) or rounded-sm",
+      "cards": "rounded-md"
+    }
+  },
+  "component_styling": {
+    "buttons": "Sharp edges or minimal radius. Primary: Bordeaux bg, White text. Secondary: Transparent bg, Gold border, Gold text.",
+    "cards": "Flat, no shadow by default. Hover: subtle lift (-2px) and soft shadow. Border: 1px solid #E5D4C0.",
+    "inputs": "Underlined style or minimal border. Focus: Gold ring.",
+    "navigation": "Sticky glassmorphism header (bg-white/80 backdrop-blur-md). Gold bottom border 1px."
+  },
+  "visual_assets": {
+    "hero_images": [
+      {
+        "url": "https://images.unsplash.com/photo-1721807644923-df3186074d89",
+        "alt": "Luxury Red Dress Detail",
+        "category": "hero_main"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1642065379801-390b881d0b4c",
+        "alt": "Velvet Embroidered Jacket (Karakou style)",
+        "category": "hero_secondary"
+      }
+    ],
+    "atelier_images": [
+      {
+        "url": "https://images.unsplash.com/photo-1720031995283-050b2e821488",
+        "alt": "Fashion Sketch Watercolor",
+        "category": "about_section"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1706971261067-39de4f602498",
+        "alt": "Sewing Machine Atelier",
+        "category": "services_section"
+      }
+    ],
+    "textures": [
+      {
+        "url": "https://images.unsplash.com/photo-1707569590646-2a51751bb9ef",
+        "alt": "Gold Silk Texture",
+        "category": "background_texture"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1709237104643-3e11922ce515",
+        "alt": "Ornate Gold Pattern",
+        "category": "pattern_overlay"
+      }
+    ]
+  },
+  "motion_guidelines": {
+    "transitions": "All interactive elements must have 'transition-all duration-300 ease-out'.",
+    "scroll": "Use 'framer-motion' for scroll reveal. Fade up + scale up slightly.",
+    "hover": "Images should zoom slightly (scale-105) on hover."
+  },
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ],
+  "instructions_to_main_agent": "1. Install the Google Fonts in index.html or CSS. 2. Update tailwind.config.js with the custom colors. 3. Create a 'Layout' component that implements the sticky header and footer. 4. Use the 'Tetris' grid for the Homepage. 5. Use the 'High Density' grid for the Admin Dashboard. 6. Implement the 'Service Retouche' form with file upload UI (mocked). 7. Ensure all text has sufficient contrast."
+}
