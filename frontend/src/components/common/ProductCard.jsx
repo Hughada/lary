@@ -29,27 +29,25 @@ export const ProductCard = ({ product, onQuickAdd }) => {
 
   return (
     <Card 
-      className="group card-hover border-muted bg-card overflow-hidden"
+      className="group card-hover border-muted bg-card overflow-hidden cursor-pointer"
       data-testid={`product-card-${product.product_id}`}
     >
       {/* Image */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-        <Link to={`/produit/${product.product_id}`}>
-          <img
-            src={product.images?.[0] || 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400'}
-            alt={product.name}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </Link>
+      <Link to={`/produit/${product.product_id}`} className="block relative aspect-[3/4] overflow-hidden bg-muted">
+        <img
+          src={product.images?.[0] || 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400'}
+          alt={product.name}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
         
         {/* Status Badge */}
-        <div className="absolute top-3 left-3">
+        <div className="absolute top-3 left-3 z-10">
           {getStatusBadge(product.status)}
         </div>
 
         {/* Featured Badge */}
         {product.featured && (
-          <div className="absolute top-3 right-3">
+          <div className="absolute top-3 right-3 z-10">
             <Badge className="bg-secondary text-white hover:bg-secondary">
               Vedette
             </Badge>
@@ -57,12 +55,16 @@ export const ProductCard = ({ product, onQuickAdd }) => {
         )}
 
         {/* Quick Actions Overlay */}
-        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-          <div className="flex gap-3">
+        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 z-20">
+          <div className="flex gap-3" onClick={(e) => e.preventDefault()}>
             <Button
               size="icon"
               variant="secondary"
               className="rounded-full bg-card hover:bg-secondary hover:text-white"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
               asChild
             >
               <Link to={`/produit/${product.product_id}`} data-testid={`view-product-${product.product_id}`}>
@@ -74,7 +76,11 @@ export const ProductCard = ({ product, onQuickAdd }) => {
                 size="icon"
                 variant="secondary"
                 className="rounded-full bg-card hover:bg-secondary hover:text-white"
-                onClick={() => onQuickAdd?.(product)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onQuickAdd?.(product);
+                }}
                 data-testid={`quick-add-${product.product_id}`}
               >
                 <ShoppingBag className="w-5 h-5" />
@@ -82,11 +88,11 @@ export const ProductCard = ({ product, onQuickAdd }) => {
             )}
           </div>
         </div>
-      </div>
+      </Link>
 
       {/* Content */}
       <CardContent className="p-4 space-y-2">
-        <Link to={`/produit/${product.product_id}`}>
+        <Link to={`/produit/${product.product_id}`} data-testid={`product-link-${product.product_id}`}>
           <h3 className="font-semibold text-foreground hover:text-primary transition-colors duration-300 line-clamp-1">
             {product.name}
           </h3>
