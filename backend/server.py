@@ -107,10 +107,11 @@ class Product(BaseModel):
     description: str
     category_id: str
     price: float
-    images: List[str] = []
+    images: List[str] = []  # Up to 7 images
+    colors: List[str] = []  # Available colors
     sizes_available: List[str] = []
     stock: int = 0
-    status: str = "disponible"
+    status: str = "disponible"  # disponible, sur_commande, rupture
     is_custom: bool = False
     featured: bool = False
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -122,6 +123,7 @@ class ProductCreate(BaseModel):
     category_id: str
     price: float
     images: List[str] = []
+    colors: List[str] = []
     sizes_available: List[str] = []
     stock: int = 0
     status: str = "disponible"
@@ -134,11 +136,33 @@ class ProductUpdate(BaseModel):
     category_id: Optional[str] = None
     price: Optional[float] = None
     images: Optional[List[str]] = None
+    colors: Optional[List[str]] = None
     sizes_available: Optional[List[str]] = None
     stock: Optional[int] = None
     status: Optional[str] = None
     is_custom: Optional[bool] = None
     featured: Optional[bool] = None
+
+# Loyalty System Models
+class LoyaltyPoints(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    loyalty_id: str = Field(default_factory=lambda: f"loy_{uuid.uuid4().hex[:12]}")
+    user_id: str
+    points: int = 0
+    tier: str = "bronze"  # bronze, silver, gold, platinum
+    total_spent: float = 0
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class LoyaltyTransaction(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    transaction_id: str = Field(default_factory=lambda: f"ltx_{uuid.uuid4().hex[:12]}")
+    user_id: str
+    points: int
+    type: str  # earn, redeem
+    description: str
+    order_id: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class StockAlert(BaseModel):
     model_config = ConfigDict(extra="ignore")
