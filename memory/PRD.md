@@ -29,8 +29,10 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 ### 🔄 Backend Migration - COMPLETED (Feb 13, 2026)
 - [x] **Migré de Python/FastAPI vers Java/Spring Boot**
 - [x] **Migré de MongoDB vers PostgreSQL avec JPA**
-- [x] **Intégration Cloudinary** (mode mock avec placeholders)
+- [x] **Intégration Cloudinary** (mode mock avec Unsplash fallback)
 - [x] Proxy Python pour compatibilité avec supervisor
+- [x] Images placeholder remplacées par Unsplash
+- [x] Correctif liens imbriqués ProductCard
 
 ### 🏗️ Architecture Actuelle
 ```
@@ -47,7 +49,7 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 │       ├── dto/         # Data Transfer Objects
 │       └── config/      # CORS, Cloudinary config
 │
-├── frontend/            # React Frontend (unchanged)
+├── frontend/            # React Frontend
 │   └── src/
 │       ├── pages/       # 9 pages principales
 │       ├── components/  # UI Components
@@ -83,7 +85,7 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 - **users** - User accounts with roles
 - **user_sessions** - Auth sessions
 - **categories** - Product categories
-- **products** - Products with images (Cloudinary URLs)
+- **products** - Products with images (Cloudinary/Unsplash URLs)
 - **product_images/colors/sizes** - Collection tables
 - **orders** + **order_items** - Orders
 - **payments** - Payment records
@@ -95,20 +97,21 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 - **Frontend:** React 19 + Tailwind CSS + Shadcn/UI + Framer Motion
 - **Backend:** Java 17 + Spring Boot 3.2 + Spring Data JPA
 - **Database:** PostgreSQL 15
-- **Image Storage:** Cloudinary (MOCKED with placeholders)
+- **Image Storage:** Cloudinary (MOCKED with Unsplash fallback)
 - **PDF:** iText 7
 - **Proxy:** FastAPI (for supervisor compatibility)
 
 ### ⚠️ MOCKED Features
-1. **Cloudinary** - Returns placeholder images
+1. **Cloudinary** - Returns Unsplash images
 2. **Payments (CIB/Edahabia)** - Always succeeds
-3. **Google OAuth** - Mock login available
+3. **Google OAuth** - Mock login available via /api/auth/mock-login
 4. **Google Maps** - Static map
 
 ### 📅 Implementation History
 - **2026-02-13**: MVP complet avec Python/FastAPI + MongoDB
 - **2026-02-13**: Ajout système de fidélité + Dashboard admin amélioré
 - **2026-02-13**: **Migration complète vers Java/Spring Boot + PostgreSQL + JPA**
+- **2026-02-13**: Correctifs images (Unsplash) et liens imbriqués ProductCard
 
 ### 🚀 Next Tasks (P1)
 1. Remplacer les mocks Cloudinary par vraies clés API
@@ -121,7 +124,12 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 - Blog mode
 - Marketplace multi-créateurs
 - Abonnements VIP
+- Système wishlist
 
 ### 🔑 Credentials de Test
 - **Admin:** admin@kary.dz (créé automatiquement via /api/seed)
 - **Mock Login:** POST /api/auth/mock-login
+
+### ✅ Test Results (Feb 13, 2026)
+- Backend: **100%** (20/20 tests passed)
+- Frontend: **90%** (minor issues fixed)
