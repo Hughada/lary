@@ -27,10 +27,10 @@ public class CloudinaryService {
         // Check if using mock credentials
         String cloudName = (String) cloudinary.config.cloudName;
         if (cloudName == null || cloudName.startsWith("MOCK")) {
-            // Return mock URL for testing
-            String mockId = UUID.randomUUID().toString().substring(0, 8);
+            // Return mock URL for testing - use Unsplash for real images
+            int randomId = (int) (Math.random() * 1000);
             log.info("MOCK MODE: Returning placeholder image URL");
-            return "https://via.placeholder.com/800x600?text=KARY+" + mockId;
+            return "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80&seed=" + randomId;
         }
 
         try {
@@ -47,8 +47,8 @@ public class CloudinaryService {
         } catch (Exception e) {
             log.error("Cloudinary upload failed: {}", e.getMessage());
             // Fallback to mock URL on error
-            String mockId = UUID.randomUUID().toString().substring(0, 8);
-            return "https://via.placeholder.com/800x600?text=Upload+Error+" + mockId;
+            int randomId = (int) (Math.random() * 1000);
+            return "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80&err=" + randomId;
         }
     }
 
