@@ -9,7 +9,7 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 2. **Mariées** - Futures mariées recherchant des tenues de cérémonie (karakou, caftan)
 3. **Admin/Propriétaire** - Gestion des produits, commandes, retouches et statistiques
 
-### ✅ Core Requirements (Implemented)
+### ✅ Core Requirements
 - [x] Design luxueux inspiré de la couture traditionnelle algérienne
 - [x] Couleurs: Bordeaux #4A0404, Doré #D4AF37, Beige #F5F1E8
 - [x] Catalogue avec filtrage (Traditionnel/Moderne/Sur Mesure)
@@ -17,15 +17,43 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 - [x] Panier et système de commandes
 - [x] Service Retouche & Sur Mesure avec formulaire avancé
 - [x] Guide des tailles complet
-- [x] Page Contact avec formulaire et Google Maps
+- [x] Page Contact avec formulaire et Google Maps (MOCKED)
 - [x] Paiements simulés (CIB/Edahabia/À la livraison) - MOCKED
 - [x] Génération automatique de factures PDF
-- [x] Authentication Google via Emergent OAuth
+- [x] Authentication OAuth (MOCKED)
 - [x] Dashboard Admin complet avec gestion CRUD produits
-- [x] Upload jusqu'à 7 photos par produit
+- [x] Upload jusqu'à 7 photos par produit via Cloudinary (MOCKED)
 - [x] Gestion des couleurs par produit (10 couleurs disponibles)
-- [x] Notifications WebSocket temps réel
-- [x] **NOUVEAU: Système de Fidélité** avec 4 niveaux (Bronze/Silver/Gold/Platinum)
+- [x] **Système de Fidélité** avec 4 niveaux (Bronze/Silver/Gold/Platinum)
+
+### 🔄 Backend Migration - COMPLETED (Feb 13, 2026)
+- [x] **Migré de Python/FastAPI vers Java/Spring Boot**
+- [x] **Migré de MongoDB vers PostgreSQL avec JPA**
+- [x] **Intégration Cloudinary** (mode mock avec placeholders)
+- [x] Proxy Python pour compatibilité avec supervisor
+
+### 🏗️ Architecture Actuelle
+```
+/app/
+├── backend/              # Java Spring Boot Backend
+│   ├── pom.xml          # Maven dependencies (JPA, PostgreSQL, Cloudinary)
+│   ├── server.py        # Python proxy (supervisor compatibility)
+│   ├── target/          # Compiled JAR
+│   └── src/main/java/com/kary/
+│       ├── entity/      # JPA Entities
+│       ├── repository/  # Spring Data JPA Repositories  
+│       ├── service/     # Business Logic
+│       ├── controller/  # REST Controllers
+│       ├── dto/         # Data Transfer Objects
+│       └── config/      # CORS, Cloudinary config
+│
+├── frontend/            # React Frontend (unchanged)
+│   └── src/
+│       ├── pages/       # 9 pages principales
+│       ├── components/  # UI Components
+│       ├── context/     # Auth, Cart contexts
+│       └── lib/api.js   # API client
+```
 
 ### 🏆 Système de Fidélité
 | Niveau | Dépense Min | Multiplicateur | Avantages |
@@ -37,45 +65,63 @@ Site web professionnel pour KARY, un atelier de couture basé en Algérie. La cr
 
 **Conversion:** 100 points = 1,000 DZD de réduction
 
-### 🏗️ Architecture
-- **Frontend**: React 19 + Tailwind CSS + Shadcn/UI
-- **Backend**: FastAPI + Motor (MongoDB async)
-- **Database**: MongoDB
-- **Auth**: Emergent Google OAuth
-- **Fonts**: Playfair Display, Lato, Great Vibes
+### 📊 API Endpoints
+- `GET/POST /api/products` - CRUD produits
+- `GET/POST /api/categories` - Catégories
+- `GET/POST /api/sizes` - Tailles
+- `GET/POST /api/orders` - Commandes
+- `POST /api/payments/process` - Paiements (MOCKED)
+- `GET/POST /api/retouche` - Demandes retouche
+- `GET/POST /api/contact` - Messages contact
+- `POST /api/upload` - Upload images (Cloudinary mock)
+- `GET /api/loyalty/*` - Système fidélité
+- `GET /api/admin/stats` - Statistiques admin
+- `POST /api/seed` - Initialisation DB
+- `GET/POST /api/auth/*` - Authentification (MOCKED)
 
-### 📁 Key Files Structure
-```
-/app/backend/
-├── server.py          # FastAPI app avec tous les endpoints
-├── uploads/           # Images uploadées (jusqu'à 7 par produit)
-├── invoices/          # Factures PDF générées
-└── .env              # Configuration
+### 🗄️ Database Schema (PostgreSQL)
+- **users** - User accounts with roles
+- **user_sessions** - Auth sessions
+- **categories** - Product categories
+- **products** - Products with images (Cloudinary URLs)
+- **product_images/colors/sizes** - Collection tables
+- **orders** + **order_items** - Orders
+- **payments** - Payment records
+- **retouche_requests** - Alteration requests
+- **contact_messages** - Contact form messages
+- **loyalty_points** + **loyalty_transactions** - Loyalty system
 
-/app/frontend/src/
-├── pages/            # 9 pages principales
-│   ├── AdminDashboard.jsx  # Dashboard admin complet CRUD
-│   └── ...
-├── components/       # Header, Footer, CartDrawer, ProductCard
-├── context/          # AuthContext, CartContext
-└── lib/api.js        # Client API avec loyaltyApi
-```
+### 🔧 Tech Stack
+- **Frontend:** React 19 + Tailwind CSS + Shadcn/UI + Framer Motion
+- **Backend:** Java 17 + Spring Boot 3.2 + Spring Data JPA
+- **Database:** PostgreSQL 15
+- **Image Storage:** Cloudinary (MOCKED with placeholders)
+- **PDF:** iText 7
+- **Proxy:** FastAPI (for supervisor compatibility)
 
-### 📊 API Endpoints (Nouveaux)
-- `GET /api/loyalty/me` - Points fidélité utilisateur
-- `GET /api/loyalty/tiers` - Informations sur les niveaux
-- `POST /api/loyalty/earn` - Gagner des points sur commande
-- `POST /api/loyalty/redeem` - Échanger des points
-
-### 🎨 Gestion des Couleurs
-10 couleurs disponibles: Bordeaux, Doré, Noir, Blanc, Beige, Bleu Marine, Vert Émeraude, Rose, Argent, Bronze
+### ⚠️ MOCKED Features
+1. **Cloudinary** - Returns placeholder images
+2. **Payments (CIB/Edahabia)** - Always succeeds
+3. **Google OAuth** - Mock login available
+4. **Google Maps** - Static map
 
 ### 📅 Implementation History
-- **2026-02-13**: MVP complet implémenté
+- **2026-02-13**: MVP complet avec Python/FastAPI + MongoDB
 - **2026-02-13**: Ajout système de fidélité + Dashboard admin amélioré
+- **2026-02-13**: **Migration complète vers Java/Spring Boot + PostgreSQL + JPA**
 
-### 🚀 Next Tasks
-1. Intégrer les vrais paiements CIB/Edahabia
-2. Ajouter le système d'avis clients
-3. Implémenter le multilingue (Arabe/Français/Anglais)
-4. Blog mode
+### 🚀 Next Tasks (P1)
+1. Remplacer les mocks Cloudinary par vraies clés API
+2. Intégrer les vrais paiements CIB/Edahabia
+3. Configurer OAuth réel avec Emergent
+
+### 🔮 Future Tasks (P2)
+- Ajouter le système d'avis clients
+- Implémenter le multilingue (Arabe/Français/Anglais)
+- Blog mode
+- Marketplace multi-créateurs
+- Abonnements VIP
+
+### 🔑 Credentials de Test
+- **Admin:** admin@kary.dz (créé automatiquement via /api/seed)
+- **Mock Login:** POST /api/auth/mock-login
